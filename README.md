@@ -1,20 +1,44 @@
-# Kalkulator podsieci IPv4
+# Kalkulator podsieci
 
-Liczy zakres sieci, maskę i liczbę hostów, pokazuje podział bitów i dzieli sieć na mniejsze podsieci.
+Liczy sieci IPv4 i IPv6, układa plan podsieci i porządkuje listy adresów.
 
 **[Otwórz aplikację](https://kacpero1406.github.io/subnet-calculator/)**
 
-![Wynik dla 192.168.10.77/26](docs/screenshot.png)
+![Plan podsieci dla pięciu działów](docs/screenshot.png)
 
-- maska jako `/26` albo `255.255.255.192`
-- poprawna obsługa sieci `/31` i `/32`
-- rozpoznawanie adresów prywatnych, CGNAT, multicast i innych zakresów specjalnych
+## Funkcje
+
+- **Sieć:** zakres, maska, liczba hostów, rodzaj adresu i podział na mniejsze podsieci
+- **Plan podsieci:** z listy „nazwa i liczba hostów” powstaje plan VLSM, który można pobrać jako CSV
+- **Lista sieci:** pokrywające się wpisy, najkrótsza równoważna lista i sprawdzenie, do której sieci należy adres
 
 ## Uruchomienie
 
 ```bash
-npm start
+npm start      # serwer lokalny, potrzebny Node.js
+```
+
+## Jak to działa
+
+- Adresy są liczbami `BigInt`, więc ten sam kod obsługuje 32 i 128 bitów.
+- Plan zaczyna od największych podsieci, dzięki czemu nie powstają luki.
+- Zapis IPv6 jest skracany zgodnie z RFC 5952.
+- Sieci `/31` i `/32` są liczone poprawnie, bez adresu rozgłoszeniowego.
+
+## Ograniczenia
+
+Plan VLSM działa tylko dla IPv4. W IPv6 sieć lokalna dostaje zwykle całe `/64`.
+
+## Testy
+
+```bash
 npm test
 ```
 
-Bez frameworka i bez zewnętrznych bibliotek. Logika jest oddzielona od strony, dlatego testy działają w samym Node.js.
+## Technologie
+
+JavaScript bez frameworka i zewnętrznych bibliotek, moduły ES, testy `node:test`, GitHub Actions, GitHub Pages.
+
+---
+
+[Więcej moich projektów](https://github.com/Kacpero1406)

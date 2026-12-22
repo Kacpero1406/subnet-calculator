@@ -4,27 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="Wpisz adres IPv4 z maską i zobacz zakres sieci, podział bitów i mniejsze podsieci.">
+  <meta name="description" content="Sprawdź sieć IPv4 lub IPv6, zaplanuj podsieci dla działów i porządkuj listy adresów.">
   <title>Kalkulator podsieci</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <h1>Kalkulator podsieci</h1>
-  <p class="lead">Wpisz adres IPv4 z maską i zobacz zakres sieci, podział bitów i mniejsze podsieci.</p>
-  <section class="card">
-    <div class="row">
-      <label>Adres i maska<input id="cidr" value="192.168.10.77/26" autocomplete="off" spellcheck="false"></label>
-      <label class="small">Podziel na<select id="split"></select></label>
+  <p class="lead">Sprawdź sieć IPv4 lub IPv6, zaplanuj podsieci dla działów i porządkuj listy adresów.</p>
+  <div class="tabs" role="tablist" id="tabs">
+    <button type="button" role="tab" aria-controls="network">Sieć</button>
+    <button type="button" role="tab" aria-controls="planner">Plan podsieci</button>
+    <button type="button" role="tab" aria-controls="lists">Lista sieci</button>
+  </div>
+  <div id="network" role="tabpanel">
+    <section class="card">
+      <div class="row">
+        <label>Adres i maska<input id="cidr" value="192.168.10.77/26" autocomplete="off" spellcheck="false"></label>
+        <label>Podziel na<select id="split"></select></label>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+    </section>
+    <div id="networkResult">
+      <section class="card"><h2>Sieć</h2><dl id="info"></dl></section>
+      <section class="card" id="bitsCard"><h2>Bity adresu</h2><div class="bits" id="bits"></div><p class="note">Kolor: część sieci. Szary: część hosta.</p></section>
+      <section class="card"><h2>Podsieci</h2><div class="scroll"><table>
+        <thead><tr><th>Sieć</th><th>Pierwszy adres</th><th>Ostatni adres</th><th>Rozgłoszeniowy</th></tr></thead>
+        <tbody id="subnets"></tbody></table></div><p class="note" id="more"></p></section>
     </div>
-    <p class="error" id="error" role="alert"></p>
-  </section>
-  <section class="card" id="details"><h2>Sieć</h2><dl id="info"></dl></section>
-  <section class="card"><h2>Bity adresu</h2><div class="bits" id="bits"></div><p class="legend">Kolor: część sieci. Szary: część hosta.</p></section>
-  <section class="card"><h2>Podsieci</h2><div class="scroll"><table>
-    <thead><tr><th>Sieć</th><th>Pierwszy host</th><th>Ostatni host</th><th>Rozgłoszeniowy</th></tr></thead>
-    <tbody id="subnets"></tbody></table></div><p class="legend" id="more"></p></section>
+  </div>
+  <div id="planner" role="tabpanel" hidden>
+    <section class="card"><form>
+      <label>Dostępna sieć<input id="planCidr" value="192.168.0.0/24" autocomplete="off" spellcheck="false"></label>
+      <label>Potrzebne podsieci: nazwa i liczba hostów<textarea id="requests" spellcheck="false">Biuro 60
+Goście 28
+Serwery 12
+Kamery 10
+Łącze do oddziału 2</textarea></label>
+    </form><p class="error" id="planError" role="alert"></p></section>
+    <section class="card" id="planResult"><h2>Plan (VLSM)</h2>
+      <meter id="usage" min="0" max="100" aria-label="Zajęta część sieci"></meter>
+      <p class="note" id="planInfo"></p>
+      <div class="scroll"><table>
+        <thead><tr><th>Nazwa</th><th>Hosty</th><th>Podsieć</th><th>Pierwszy</th><th>Ostatni</th><th>Zapas</th></tr></thead>
+        <tbody id="planRows"></tbody></table></div>
+      <button type="button" id="planCsv">Pobierz CSV</button>
+    </section>
+  </div>
+  <div id="lists" role="tabpanel" hidden>
+    <div class="columns">
+      <section class="card"><form>
+        <label>Sieci i adresy, każdy w nowym wierszu<textarea id="networks" spellcheck="false">10.0.0.0/25
+10.0.0.128/25
+10.0.1.0/24
+10.0.1.40/29
+2001:db8::/33
+2001:db8:8000::/33</textarea></label>
+        <label>Do której sieci należy adres?<input id="address" value="10.0.1.42" autocomplete="off" spellcheck="false"></label>
+      </form><p id="match" role="status"></p><p class="error" id="listError" role="alert"></p></section>
+      <section class="card"><h2>Pokrywające się sieci</h2><ul id="overlaps"></ul><h2>Najkrótsza równoważna lista</h2><pre id="merged"></pre></section>
+    </div>
+  </div>
 </main>
+<footer class="site-footer"><span>Kacper Kulon</span><a href="https://github.com/Kacpero1406/subnet-calculator">Kod na GitHubie</a><a href="https://github.com/Kacpero1406">Inne projekty</a></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
