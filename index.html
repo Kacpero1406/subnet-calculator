@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Wpisz adres IPv4 z maską i zobacz zakres sieci, podział bitów i mniejsze podsieci.">
+  <title>Kalkulator podsieci</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Kalkulator podsieci</h1>
+  <p class="lead">Wpisz adres IPv4 z maską i zobacz zakres sieci, podział bitów i mniejsze podsieci.</p>
+  <section class="card">
+    <div class="row">
+      <label>Adres i maska<input id="cidr" value="192.168.10.77/26" autocomplete="off" spellcheck="false"></label>
+      <label class="small">Podziel na<select id="split"></select></label>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+  </section>
+  <section class="card" id="details"><h2>Sieć</h2><dl id="info"></dl></section>
+  <section class="card"><h2>Bity adresu</h2><div class="bits" id="bits"></div><p class="legend">Kolor: część sieci. Szary: część hosta.</p></section>
+  <section class="card"><h2>Podsieci</h2><div class="scroll"><table>
+    <thead><tr><th>Sieć</th><th>Pierwszy host</th><th>Ostatni host</th><th>Rozgłoszeniowy</th></tr></thead>
+    <tbody id="subnets"></tbody></table></div><p class="legend" id="more"></p></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
